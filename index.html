@@ -3318,7 +3318,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.
 // One account, made in the Supabase dashboard. Its row in sqldrill_progress holds the whole progress.
 // This browser's copy stays the working copy; the server copy is pulled on load and whenever the tab comes back,
 // and pushed a moment after each change. A push that finds a newer server copy merges it first.
-const CLOUD = { url: 'https://dhvnnzzzsmfwwydyfupf.supabase.co', key: 'sb_publishable_pZVm8lkClrXIAvRiKlIn2w_aAyf-yAb' };
+const CLOUD = { url: `${window.location.origin}/supabase`, key: 'sb_publishable_pZVm8lkClrXIAvRiKlIn2w_aAyf-yAb' };
 const CSTORE = 'sqldrill.cloud';
 let cloud;          // { at, rt, exp, email, base, dirty }
 try { cloud = JSON.parse(localStorage.getItem(CSTORE)); } catch { cloud = null; }
