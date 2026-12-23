@@ -12192,8 +12192,10 @@ function tablesFor(id, promptHTML) {
   for (const m of (own + '\n' + key).matchAll(/(?:\bwith\s+(?:recursive\s+)?|,\s*)(\w+)\s+as\s*\(/g)) created.add(m[1]);
   // (?<![\w."]) stops "claims" matching inside "rcm.claims" or "my_claims"
   const find = txt => TABLES.filter(t => !created.has(t) && new RegExp('(?<![\\w."])' + reEsc(t) + '(?![\\w"])').test(txt));
-  const found = find(own);
-  return found.length ? found : find(key);
+  // on a card about rcm., ops., … tables, a bare name is mostly an output column ("return claims"): it only counts after FROM or JOIN
+  const tidy = (list, txt) => list.some(t => t.includes('.')) ? list.filter(t => t.includes('.') || new RegExp('\\b(?:from|join)\\s+' + reEsc(t) + '(?![\\w".])').test(txt)) : list;
+  const found = tidy(find(own), own);
+  return found.length ? found : tidy(find(key), key);
 }
 
 
