@@ -697,6 +697,558 @@ dialog[open]::backdrop { opacity: 1; }
 .mixfrom a { color: var(--ink-2); text-decoration: none; }
 @media (hover: hover) { .mixfrom a:hover { color: var(--ink); text-decoration: underline; } }
 .cmp.diff .lbl { font-size: 12.5px; color: var(--ink-2); margin-bottom: 4px; }
+
+/* ---------- guided lessons: steps, predictions and the two visuals ---------- */
+.gbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 0 0 26px;
+}
+.gsteps {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gsteps li {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  max-width: 220px;
+}
+.gsteps button {
+  width: 100%;
+  padding: 9px 0 4px;
+  border-top: 3px solid var(--line-2);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-3);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.gsteps .past {
+  border-color: var(--ink-3);
+}
+.gsteps [aria-current] {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 500;
+}
+@media (hover: hover) {
+  .gsteps button:hover {
+    color: var(--ink);
+  }
+}
+.gbar .seg {
+  flex: none;
+  margin-left: auto;
+}
+.stp > h3 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+.stp p {
+  max-width: var(--read);
+}
+.stp .exhd {
+  font-size: 17px;
+  margin: 30px 0 12px;
+}
+.gnav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 26px 0 8px;
+}
+.guess {
+  margin: 16px 0 18px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.guess > .q {
+  margin: 14px 0 12px;
+  font-weight: 500;
+}
+.guess > :first-child {
+  margin-top: 0;
+}
+.gopts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gopts .btn {
+  min-width: 64px;
+  height: auto;
+  min-height: 38px;
+  padding-block: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.gopts .btn:disabled {
+  opacity: 1;
+}
+.gopts .yes {
+  color: var(--green-ink);
+  background: var(--green-bg);
+  border-color: var(--green-line);
+}
+.gopts .no {
+  color: var(--red-ink);
+  background: var(--red-bg);
+  border-color: var(--red-line);
+}
+.gopts .skipq {
+  min-width: 0;
+  border-color: transparent;
+  background: none;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.guess .line {
+  margin-top: 14px;
+}
+
+.viz {
+  margin: 16px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  container: viz / inline-size;
+  overflow: clip;
+}
+.vtop,
+.vfoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 12px 16px;
+}
+.vtop {
+  border-bottom: 1px solid var(--line);
+}
+.vtop label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.vtop input {
+  width: 150px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  background: var(--surface);
+  font: 13px var(--mono);
+}
+.vtop input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+.vtop .seg {
+  flex-wrap: wrap;
+}
+.vfoot {
+  border-top: 1px solid var(--line);
+}
+.vfoot .cap {
+  flex: 1 1 260px;
+  padding: 0;
+  font: 400 14.5px/1.5 var(--sans);
+  color: var(--ink-2);
+}
+.vfoot .tryit {
+  margin-left: auto;
+}
+.vbody {
+  display: grid;
+}
+.vsql {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  font: 400 12.5px/1.55 var(--mono);
+}
+.vsql button,
+.vsql div {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 12px;
+  text-align: left;
+  white-space: pre-wrap;
+}
+.vsql button {
+  opacity: 0.55;
+  transition:
+    opacity 0.2s,
+    background 0.2s;
+}
+.vsql button:hover {
+  opacity: 1;
+}
+.vsql [aria-current] {
+  opacity: 1;
+  background: var(--blue-bg);
+  box-shadow: inset 2px 0 var(--blue);
+}
+.vsql b {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--tint-2);
+  font: 600 11px/18px var(--sans);
+  text-align: center;
+}
+.vsql [aria-current] b {
+  background: var(--blue);
+  color: #fff;
+}
+.vstage {
+  min-width: 0;
+  padding: 16px;
+}
+
+.vrow {
+  display: flex;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font: 400 13px/1.5 var(--mono);
+  white-space: nowrap;
+}
+.vrow span {
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vrow .r {
+  text-align: right;
+}
+.vrow .off {
+  color: var(--ink-3);
+}
+.vrow .key {
+  color: var(--c, inherit);
+  font-weight: 600;
+}
+.vrow .use {
+  color: var(--ink);
+  font-weight: 600;
+}
+.vhead {
+  color: var(--ink-3);
+}
+.vb {
+  --c: var(--blue-ink);
+  --c-bg: var(--blue-bg);
+  --c-line: var(--blue-line);
+  display: grid;
+  align-items: center;
+  gap: 8px 16px;
+}
+.vb + .vb {
+  margin-top: 10px;
+}
+.vb.c1 {
+  --c: var(--green-ink);
+  --c-bg: var(--green-bg);
+  --c-line: var(--green-line);
+}
+.vb.c2 {
+  --c: var(--purple-ink);
+  --c-bg: var(--purple-bg);
+  --c-line: var(--purple-line);
+}
+.vb.c3 {
+  --c: var(--amber-ink);
+  --c-bg: var(--amber-bg);
+  --c-line: var(--amber-line);
+}
+.vbox {
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid var(--c-line, var(--line));
+  border-radius: 8px;
+  background: var(--c-bg, none);
+}
+.vbox > small {
+  display: block;
+  padding: 3px 10px 1px;
+  color: var(--c);
+  font: 500 12px/1.5 var(--mono);
+}
+.vout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: in 0.35s ease-out;
+}
+.vout > .i {
+  color: var(--ink-3);
+}
+.vout > div {
+  display: flex;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  background: var(--raise);
+}
+.vout span {
+  display: grid;
+  padding: 5px 12px;
+  font: 600 14px/1.4 var(--mono);
+}
+.vout span + span {
+  border-left: 1px solid var(--line);
+}
+.vout small {
+  font-weight: 400;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.vout .clash {
+  color: var(--red-ink);
+  background: var(--red-bg);
+}
+@container viz (max-width: 519px) {
+  .vrow {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .vrow .off,
+  .vrow .opt {
+    display: none;
+  }
+}
+.vout > .i {
+  rotate: 90deg;
+}
+@container viz (min-width: 760px) {
+  .vbody:not(.broad) .done {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  .vbody:not(.broad) .vout > .i {
+    rotate: none;
+  }
+}
+@container viz (min-width: 900px) {
+  .vbody.split {
+    grid-template-columns: 310px minmax(0, 1fr);
+  }
+  .vbody.broad {
+    grid-template-columns: 370px minmax(0, 1fr);
+  }
+  .split .vsql {
+    border: 0;
+    border-right: 1px solid var(--line);
+  }
+}
+@container viz (min-width: 900px) and (max-width: 1059px) {
+  .vbody.split .done {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vbody.split .vout > .i {
+    rotate: 90deg;
+  }
+}
+.vsql i {
+  font-style: normal;
+}
+.guess td,
+.guess th {
+  min-width: 0;
+}
+.gof {
+  display: none;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+.vj {
+  display: grid;
+  grid-template-columns: 112px minmax(50px, 220px) 112px;
+}
+.vj h4,
+.vres h4 {
+  margin: 0 0 8px;
+  font: 500 12.5px/1.4 var(--mono);
+  color: var(--ink-3);
+}
+.vj .mid {
+  padding-top: 26px;
+}
+.vj svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.vj path {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.75;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 0.15s;
+  animation: in 0.3s ease-out;
+}
+.vchip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  margin-bottom: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  font: 600 14px var(--mono);
+  transition:
+    opacity 0.2s,
+    background 0.2s;
+}
+.vchip small {
+  font: 400 11.5px var(--sans);
+  color: inherit;
+}
+.vchip.hit {
+  color: var(--blue-ink);
+  background: var(--blue-bg);
+  border-color: var(--blue-line);
+}
+.vchip.kept {
+  color: var(--amber-ink);
+  background: var(--amber-bg);
+  border-color: var(--amber-line);
+}
+.vchip.gone {
+  color: var(--ink-3);
+  border-style: dashed;
+}
+.hot path:not(.on),
+.hot .vres tr[data-r]:not(.on) {
+  opacity: 0.15;
+}
+.vres {
+  min-width: 0;
+  margin-top: 18px;
+}
+.vres h4 b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.vres .scroll {
+  max-height: 320px;
+  overflow: auto;
+  width: fit-content;
+  min-width: 150px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.vres table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 13px/1.5 var(--mono);
+}
+.vres th,
+.vres td {
+  min-width: 0;
+  padding: 4px 16px;
+  text-align: right;
+}
+.vres tr:last-child td {
+  border-bottom: 0;
+}
+.vres .nul {
+  color: var(--amber-ink);
+}
+.vres .cut td {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+@container viz (min-width: 640px) {
+  .vjoin {
+    display: flex;
+    gap: 48px;
+  }
+  .vjoin .vj {
+    flex: 0 1 440px;
+    grid-template-columns: 112px minmax(50px, 1fr) 112px;
+  }
+  .vres {
+    margin: 0;
+  }
+}
+@media (max-width: 767px) {
+  .gbar {
+    flex-wrap: wrap;
+  }
+  .gsteps {
+    flex-basis: 100%;
+  }
+  .gof {
+    display: block;
+    order: 1;
+  }
+  .gbar .seg {
+    order: 2;
+  }
+  .guess {
+    padding: 14px;
+  }
+  .gsteps button {
+    min-height: 24px;
+    font-size: 0;
+  }
+  .gbar .seg button,
+  .viz .seg button {
+    height: 36px;
+  }
+  .gnav .btn {
+    flex: 1;
+    height: 44px;
+  }
+  .gopts .btn {
+    min-height: 44px;
+  }
+  .vtop input {
+    font-size: 16px;
+    height: 40px;
+  }
+  .vfoot .btn {
+    height: 40px;
+  }
+}
+@container viz (max-width: 519px) {
+  .vb {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vout {
+    gap: 6px;
+  }
+  .vout span {
+    padding: 5px 7px;
+    font-size: 12.5px;
+  }
+  .vout small {
+    font-size: 11px;
+  }
+}
+.vhead {
+  margin: 0 5px;
+}
 </style>
 </head>
 <body>
@@ -2319,7 +2871,7 @@ function dressPre(pre) {
 }
 function dress(root) {
   $$('pre:not(.hl):not(.pyout)', root).forEach(p => { if (!p.parentElement.closest('figure.code, .out')) dressPre(p); });
-  $$('table', root).forEach(t => { if (t.closest('.grid, .tbl')) return; const w = document.createElement('div'); w.className = 'tbl'; w.tabIndex = 0; t.replaceWith(w); w.append(t); });
+  $$('table', root).forEach(t => { if (t.closest('.grid, .tbl, .viz')) return; const w = document.createElement('div'); w.className = 'tbl'; w.tabIndex = 0; t.replaceWith(w); w.append(t); });
   // a query and its output sit side by side when there is room
   $$('figure.code:not(.res)', root).forEach(f => {
     const n = f.nextElementSibling; if (!n?.matches('figure.code.res') || f.parentElement.classList.contains('pair')) return;
@@ -3079,6 +3631,676 @@ $('#tabs').addEventListener('click', e => {
 });
 
 // ---------- pages ----------
+// ---------- guided lessons ----------
+// A lesson listed in GUIDED opens as short steps: predict, see it happen, then do the exercise. Its cards and note boxes
+// are the ones from the full page, which is one switch away. The visuals compute their rows here, so they react at once.
+const CLAIMS = [
+  ['CLM-501', 1, 'Aetna', 500, 'paid'],
+  ['CLM-502', 1, 'Medicare', 300, 'denied'],
+  ['CLM-503', 2, 'Aetna', 800, 'paid'],
+  ['CLM-504', 2, 'BlueCross', 450, 'submitted'],
+].map(([claim_number, clinic_id, payer_name, billed_amount, status]) => ({
+  claim_number,
+  clinic_id,
+  payer_name,
+  billed_amount,
+  status,
+}));
+const COLS = {
+  claim_number: 12,
+  clinic_id: 9,
+  payer_name: 10,
+  billed_amount: 13,
+  status: 9,
+};
+const money = (n) => n.toFixed(2);
+const AGG = {
+  count: {
+    sql: 'COUNT(*)',
+    as: 'num_claims',
+    of: (r) => r.length,
+    say: 'COUNT(*) counts the rows inside it',
+  },
+  sum: {
+    sql: 'SUM(billed_amount)',
+    as: 'total_billed',
+    col: 'billed_amount',
+    of: (r) => money(r.reduce((n, x) => n + x.billed_amount, 0)),
+    say: 'SUM adds up the billed_amount values inside it',
+  },
+  max: {
+    sql: 'MAX(billed_amount)',
+    as: 'largest',
+    col: 'billed_amount',
+    of: (r) => money(Math.max(...r.map((x) => x.billed_amount))),
+    say: 'MAX picks the largest billed_amount inside it',
+  },
+  payers: {
+    sql: 'COUNT(DISTINCT payer_name)',
+    as: 'payers',
+    col: 'payer_name',
+    of: (r) => new Set(r.map((x) => x.payer_name)).size,
+    say: 'COUNT(DISTINCT payer_name) turns its payers into one number',
+  },
+};
+const cell = (row, c) => (c === 'billed_amount' ? money(row[c]) : row[c]);
+const segHTML = (name, label, opts, cur) =>
+  `<div class="seg" role="radiogroup" aria-label="${label}">${opts
+    .map(
+      ([v, t]) =>
+        `<button role="radio" data-set="${name}" data-v="${v}" aria-checked="${v === cur}">${esc(t)}</button>`,
+    )
+    .join('')}</div>`;
+// Redraw, then slide every [data-k] element from where it was to where it is now.
+function flip(root, draw) {
+  const at = new Map(
+    $$('[data-k]', root).map((e) => [e.dataset.k, e.getBoundingClientRect()]),
+  );
+  draw();
+  if (calm.matches) return;
+  $$('[data-k]', root).forEach((e) => {
+    const a = at.get(e.dataset.k),
+      b = e.getBoundingClientRect();
+    if (!a?.width || !b.width) return;
+    const x = a.left - b.left,
+      y = a.top - b.top;
+    if (x || y)
+      e.animate(
+        [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }],
+        { duration: 450, easing: 'cubic-bezier(.2, .8, .2, 1)' },
+      );
+  });
+}
+// A visual keeps its choices in v. Buttons with data-set change one of them and redraw; focus stays on the button.
+function mount(v, draw, sql) {
+  const box = document.createElement('div');
+  box.className = 'viz';
+  const redraw = () =>
+    flip(box, () => {
+      box.innerHTML = draw(v);
+    });
+  box.addEventListener('click', (e) => {
+    if (e.target.closest('.tryit')) return openPlay(sql(v), true);
+    const b = e.target.closest('[data-set]');
+    if (!b) return;
+    const { set, v: val } = b.dataset;
+    v[set] = set === 'stage' ? +val : val;
+    redraw();
+    (
+      box.querySelector(`[data-set="${set}"][data-v="${val}"]`) ||
+      box.querySelector('.vfoot [data-set]')
+    )?.focus({ preventScroll: true });
+  });
+  redraw();
+  return box;
+}
+
+// GROUP BY, one clause at a time: all rows, then buckets, then one output row per bucket.
+const bucketKey = (row, by) => by.map((c) => cell(row, c)).join(', ');
+function buckets(by) {
+  const m = new Map();
+  CLAIMS.forEach((r) => {
+    const k = bucketKey(r, by);
+    m.set(k, [...(m.get(k) || []), r]);
+  });
+  return [...m].sort(([a], [b]) => (a < b ? -1 : 1));
+}
+const groupQuery = (v) => {
+  const f = v.fixes?.[v.fix],
+    by = f?.by || v.by.split(',');
+  return {
+    by,
+    sel: f?.sel || by,
+    agg: AGG[f?.agg || v.agg],
+    more: f?.more && AGG[f.more],
+  };
+};
+function groupLines(v) {
+  const { by, sel, agg, more } = groupQuery(v);
+  return [
+    `SELECT ${[...sel, ...[more, agg].filter(Boolean).map((a) => `${a.sql} AS ${a.as}`)].join(',\n  ')}`,
+    'FROM claims',
+    `GROUP BY ${by.join(', ')};`,
+  ];
+}
+function drawGroup(v) {
+  const { by, sel, agg, more } = groupQuery(v),
+    sets = buckets(by),
+    ORDER = [2, 0, 1],
+    NAMES = ['FROM', 'GROUP BY', 'SELECT'];
+  const used = new Set(
+      ['claim_number', ...by, ...sel, agg.col].filter(Boolean),
+    ),
+    clash = sel.some((c) => !by.includes(c));
+  const aggs = [more, agg].filter(Boolean),
+    broad = sel.length + aggs.length > 2;
+  // columns this query does not use are pale, and hidden where there is little room
+  const cls = (c) =>
+    `${c === 'billed_amount' ? 'r ' : ''}${!used.has(c) ? 'off ' : c === 'claim_number' && used.size > 3 ? 'opt ' : ''}`;
+  const cells = (f) =>
+    Object.entries(COLS)
+      .map(([c, w]) => f(c, `style="width:${w}ch"`))
+      .join('');
+  const mark = (c) =>
+    v.stage && by.includes(c)
+      ? 'key'
+      : v.stage === 2 && c === agg.col
+        ? 'use'
+        : '';
+  const row = (r) =>
+    `<div class="vrow" data-k="${r.claim_number}">${cells((c, w) => `<span ${w} class="${cls(c)}${mark(c)}">${cell(r, c)}</span>`)}</div>`;
+  const head = `<div class="vrow vhead">${cells((c, w) => `<span ${w} class="${cls(c)}">${c}</span>`)}</div>`;
+  const outCell = (rows, c) => {
+    const vals = [...new Set(rows.map((r) => cell(r, c)))];
+    return by.includes(c)
+      ? `<span><small>${c}</small>${vals[0]}</span>`
+      : `<span class="clash"><small>${c}</small>${vals.join(' or ')}?</span>`;
+  };
+  const out = (rows) =>
+    `<div class="vout">${icon('arrow-right')}<div>${sel.map((c) => outCell(rows, c)).join('')}${aggs.map((a) => `<span><small>${a.as}</small>${a.of(rows)}</span>`).join('')}</div></div>`;
+  const name = (rows) => by.map((c) => `${c} = ${cell(rows[0], c)}`).join(', ');
+  const bucket = ([, rows], i) =>
+    `<div class="vb c${i % 4}${v.stage === 2 ? ' done' : ''}"><div class="vbox"><small>${name(rows)}</small>${rows.map(row).join('')}</div>${v.stage === 2 ? out(rows) : ''}</div>`;
+  const cap = [
+    `Start with every row of <code>claims</code>: ${CLAIMS.length} rows.`,
+    `Rows with the same ${by.map((c) => `<code>${c}</code>`).join(' and ')} go into the same bucket: ${sets.length} buckets.`,
+    clash
+      ? `<b>PostgreSQL refuses.</b> Each clinic gets one row, but its bucket holds two payers, and one cell can't show both.`
+      : `Each bucket becomes one output row, so ${sets.length} rows. ${agg.say}.`,
+  ][v.stage];
+  const top = v.fixes
+    ? segHTML(
+        'fix',
+        'Version of the query',
+        Object.entries(v.fixes).map(([k, f]) => [k, f.t]),
+        v.fix,
+      )
+    : v.pick
+      ? segHTML(
+          'by',
+          'Group by',
+          v.pick.map((c) => [c, c]),
+          v.by,
+        ) +
+        segHTML(
+          'agg',
+          'Aggregate',
+          ['count', 'sum', 'max'].map((a) => [
+            a,
+            AGG[a].sql.replace('billed_amount', '…'),
+          ]),
+          v.agg,
+        )
+      : '';
+  const code = groupLines(v)
+    .map(
+      (l, k) =>
+        `<button data-set="stage" data-v="${ORDER[k]}"${ORDER[k] === v.stage ? ' aria-current="step"' : ''}><b>${ORDER[k] + 1}</b><span>${HL.lines(l, 'sql').join('\n')}</span></button>`,
+    )
+    .join('');
+  return `${top ? `<div class="vtop">${top}</div>` : ''}<div class="vbody split${broad ? ' broad' : ''}">
+    <div class="vsql">${code}</div>
+    <div class="vstage">${head}${v.stage ? sets.map(bucket).join('') : `<div class="vbox">${CLAIMS.map(row).join('')}</div>`}</div></div>
+    <div class="vfoot"><button class="btn${v.stage < 2 ? ' pri' : ''}" data-set="stage" data-v="${(v.stage + 1) % 3}">${v.stage < 2 ? `Next: ${NAMES[v.stage + 1]}` : `${icon('rotate-ccw')}Replay`}</button>
+      <div class="cap" aria-live="polite">${cap}</div><button class="btn sm tryit">${icon('play')}Try it</button></div>`;
+}
+const groupViz = (v) =>
+  mount({ stage: 0, agg: 'count', ...v }, drawGroup, (v) =>
+    groupLines(v).join('\n'),
+  );
+
+// Two one-column tables, a line for every matching pair, and the rows the join returns.
+const JOINS = {
+  INNER: ['INNER JOIN', 'Only rows that match in both tables.'],
+  LEFT: [
+    'LEFT JOIN',
+    'All rows from A, plus matches from B. No match: B is filled with NULL.',
+  ],
+  RIGHT: [
+    'RIGHT JOIN',
+    'All rows from B, plus matches from A. The same as swapping the tables in a LEFT JOIN.',
+  ],
+  FULL: [
+    'FULL OUTER JOIN',
+    'All rows from both tables. Unmatched sides are filled with NULL.',
+  ],
+  CROSS: [
+    'CROSS JOIN',
+    'Every row of A paired with every row of B. There is no ON clause.',
+  ],
+};
+function joinRows({ A, B, type, cond }) {
+  const pairs = [],
+    left = /LEFT|FULL/.test(type),
+    right = /RIGHT|FULL/.test(type);
+  A.forEach((a, i) =>
+    B.forEach((b, j) => {
+      if (
+        type === 'CROSS' ||
+        (a !== null && a === b && (cond !== 'on' || b > 2))
+      )
+        pairs.push([i, j]);
+    }),
+  );
+  const loneA = A.map((_, i) => i).filter(
+      (i) => !pairs.some((p) => p[0] === i),
+    ),
+    loneB = B.map((_, j) => j).filter((j) => !pairs.some((p) => p[1] === j));
+  const rows = [
+    ...pairs,
+    ...(left ? loneA.map((i) => [i, null]) : []),
+    ...(right ? loneB.map((j) => [null, j]) : []),
+  ]
+    .map(([i, j]) => ({
+      i,
+      j,
+      a: i === null ? null : A[i],
+      b: j === null ? null : B[j],
+    }))
+    .map((r) => ({ ...r, cut: cond === 'where' && !(r.b > 2) }));
+  return { pairs, loneA, loneB, rows, left, right };
+}
+function joinWorking(v, { pairs, loneA, loneB, rows, left, right }) {
+  if (v.type === 'CROSS')
+    return `${v.A.length} × ${v.B.length} = ${rows.length}`;
+  const count = (t, k) => t.filter((x) => x === k).length;
+  const keys = [...new Set(pairs.map(([i]) => v.A[i]))].map(
+    (k) =>
+      `id ${k}: ${count(v.A, k)} × ${count(v.B, k)} = ${count(v.A, k) * count(v.B, k)}`,
+  );
+  const plus = [
+    pairs.length,
+    ...(left && loneA.length ? [`${loneA.length} unmatched from A`] : []),
+    ...(right && loneB.length ? [`${loneB.length} unmatched from B`] : []),
+  ];
+  return `${keys.length ? keys.join(', ') : 'No keys match'}. ${plus.length > 1 ? `${plus.join(' + ')} = ${rows.length}.` : ''}`;
+}
+const joinSQL = (v) =>
+  `FROM a ${JOINS[v.type][0]} b${v.type === 'CROSS' ? '' : ' ON a.id = b.id'}${v.cond === 'on' ? ' AND b.id > 2' : v.cond === 'where' ? '\nWHERE b.id > 2' : ''};`;
+const valuesSQL = (t) => t.map((x) => `(${x ?? 'NULL::int'})`).join(', ');
+const listText = (t) => t.map((x) => x ?? 'NULL').join(', ');
+function drawJoin(v) {
+  const r = joinRows(v),
+    y = (k) => k * 40 + 17,
+    H = Math.max(v.A.length, v.B.length) * 40 - 6,
+    nul = (x) => (x === null ? '<td class="nul">NULL</td>' : `<td>${x}</td>`);
+  const chips = (t, side, lone, keep) =>
+    t
+      .map((x, k) => {
+        const [cls, tag] = v.bare
+          ? ['', '']
+          : !lone.includes(k)
+            ? ['hit', '']
+            : keep
+              ? ['kept', 'no match']
+              : ['gone', 'dropped'];
+        return `<div class="vchip ${cls}" data-${side}="${k}">${x ?? 'NULL'}<small>${tag}</small></div>`;
+      })
+      .join('');
+  const n = r.rows.filter((x) => !x.cut).length;
+  const cols = `<div class="vj"><div><h4>a.id</h4>${chips(v.A, 'a', r.loneA, r.left)}</div>
+      <div class="mid"><svg height="${H}" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${v.bare ? '' : r.pairs.map(([i, j]) => `<path data-r data-a="${i}" data-b="${j}" d="M3 ${y(i)}C50 ${y(i)} 50 ${y(j)} 97 ${y(j)}"/>`).join('')}</svg></div>
+      <div><h4>b.id</h4>${chips(v.B, 'b', r.loneB, r.right)}</div></div>`;
+  if (v.bare) return `<div class="vstage">${cols}</div>`;
+  const top = [
+    v.types
+      ? segHTML(
+          'type',
+          'Join type',
+          v.types.map((t) => [t, t]),
+          v.type,
+        )
+      : '',
+    v.conds
+      ? segHTML(
+          'cond',
+          'Where the condition goes',
+          [
+            ['on', 'Condition in ON'],
+            ['where', 'Condition in WHERE'],
+          ],
+          v.cond,
+        )
+      : '',
+    ...(v.edit
+      ? ['A', 'B'].map(
+          (k) =>
+            `<label>${k} <input data-list="${k}" value="${listText(v[k])}" autocomplete="off" spellcheck="false"></label>`,
+        )
+      : []),
+  ].join('');
+  return `${top ? `<div class="vtop">${top}</div>` : ''}<div class="vsql"><div><span>${HL.lines('SELECT a.id, b.id\n' + joinSQL(v), 'sql').join('\n')}</span></div></div>
+    <div class="vstage vjoin">${cols}<div class="vres"><h4 aria-live="polite">Result: <b>${n} row${n === 1 ? '' : 's'}</b></h4><div class="scroll" tabindex="0"><table><tr><th>a.id</th><th>b.id</th></tr>${r.rows
+      .map(
+        (x) =>
+          `<tr data-r data-a="${x.i ?? ''}" data-b="${x.j ?? ''}"${x.cut ? ' class="cut"' : ''}>${nul(x.a)}${nul(x.b)}</tr>`,
+      )
+      .join('')}</table></div></div></div>
+    <div class="vfoot"><div class="cap">${
+      v.conds
+        ? v.cond === 'on'
+          ? 'ON only decides which pairs match. Every left row still comes back, with NULL when nothing matched.'
+          : 'WHERE runs after the join and removes finished rows. NULL > 2 is not true, so the unmatched rows go too.'
+        : `${JOINS[v.type][1]} <b>${joinWorking(v, r)}</b>`
+    }</div><button class="btn sm tryit">${icon('play')}Try it</button></div>`;
+}
+function joinViz(opts) {
+  const v = { type: 'INNER', ...opts };
+  const box = mount(
+    v,
+    drawJoin,
+    (v) =>
+      `WITH a(id) AS (VALUES ${valuesSQL(v.A)}),\n     b(id) AS (VALUES ${valuesSQL(v.B)})\nSELECT a.id, b.id\n${joinSQL(v)}`,
+  );
+  box.addEventListener('change', (e) => {
+    const k = e.target.dataset.list;
+    if (!k) return;
+    const t = e.target.value
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      ok =
+        t.length > 0 &&
+        t.length <= 6 &&
+        t.every((s) => /^(\d{1,3}|null)$/i.test(s));
+    e.target.setAttribute('aria-invalid', !ok);
+    if (!ok)
+      return toast(
+        'Use 1 to 6 values: whole numbers or NULL, separated by commas.',
+      );
+    v[k] = t.map((s) => (/null/i.test(s) ? null : +s));
+    box.innerHTML = drawJoin(v);
+  });
+  // pointing at a row, on either side or in the result, singles out its lines
+  box.addEventListener('pointerover', (e) => {
+    const h = e.target.closest('[data-a], [data-b]');
+    box.classList.toggle('hot', !!h && !v.bare);
+    if (!h) return;
+    const { a, b } = h.dataset;
+    $$('[data-r]', box).forEach((x) =>
+      x.classList.toggle(
+        'on',
+        (a === undefined || x.dataset.a === a) &&
+          (b === undefined || x.dataset.b === b),
+      ),
+    );
+  });
+  box.addEventListener('pointerleave', () => box.classList.remove('hot'));
+  return box;
+}
+
+const claimsTable = (...cols) =>
+  `<table><tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr>${CLAIMS.map((r) => `<tr>${cols.map((c) => `<td>${cell(r, c)}</td>`).join('')}</tr>`).join('')}</table>`;
+const T_A = [1, 1, 2, null],
+  T_B = [1, 1, 1, 3, null];
+// Each step: t title, p text before, ask { show, q, o options, a the right one, why }, viz, end text after, box note boxes from the page, ex cards.
+const GUIDED = {
+  2.7: [
+    {
+      t: 'Rows into buckets',
+      p: 'Lesson 2.4 squeezed the whole table into one row. <code>GROUP BY</code> makes one <strong>bucket</strong> per distinct value first, then runs the aggregate inside each bucket.',
+      ask: {
+        show: () =>
+          claimsTable('claim_number', 'payer_name', 'status') +
+          '<pre>SELECT status, COUNT(*) AS num_claims\nFROM claims\nGROUP BY status;</pre>',
+        q: 'How many rows does this query return?',
+        o: ['1', '3', '4'],
+        a: 1,
+        why: 'There are three different statuses, so three buckets, and each bucket becomes one row.',
+      },
+      viz: () => groupViz({ by: 'status' }),
+      ex: ['E2.7-1'],
+    },
+    {
+      t: 'Change the buckets',
+      p: 'Pick another column to group by, or another aggregate. The grouping column decides <em>how many</em> rows come back. The aggregate only decides what is written in them.',
+      viz: () =>
+        groupViz({
+          by: 'payer_name',
+          agg: 'sum',
+          stage: 2,
+          pick: ['status', 'payer_name', 'clinic_id'],
+        }),
+      ex: ['E2.7-2'],
+    },
+    {
+      t: 'Two grouping columns',
+      p: 'With two columns, a bucket is one <em>combination</em> of values.',
+      ask: {
+        show: () =>
+          claimsTable('claim_number', 'payer_name', 'status') +
+          '<pre>SELECT payer_name, status, COUNT(*) AS num_claims\nFROM claims\nGROUP BY payer_name, status;</pre>',
+        q: 'There are 3 payers and 3 statuses. How many rows come back?',
+        o: ['3', '4', '9'],
+        a: 0,
+        why: 'Only combinations that exist in the data get a bucket. Both Aetna claims are paid, so they share one.',
+      },
+      viz: () => groupViz({ by: 'payer_name,status' }),
+      ex: ['E2.7-4'],
+    },
+    {
+      t: 'The golden rule',
+      p: '<strong>Every column in SELECT that is not inside an aggregate must appear in GROUP BY.</strong>',
+      ask: {
+        show: () =>
+          claimsTable('clinic_id', 'payer_name', 'billed_amount') +
+          '<pre>SELECT clinic_id, payer_name, SUM(billed_amount) AS total_billed\nFROM claims\nGROUP BY clinic_id;</pre>',
+        q: 'This query breaks the rule. What does PostgreSQL do?',
+        o: [
+          'Shows the first payer of each clinic',
+          'Returns one row per payer',
+          'Raises an error',
+        ],
+        a: 2,
+        why: 'The error is: column "claims.payer_name" must appear in the GROUP BY clause or be used in an aggregate function. Step through it to see why, then try the three fixes.',
+      },
+      viz: () =>
+        groupViz({
+          by: 'clinic_id',
+          agg: 'sum',
+          fix: 'bad',
+          fixes: {
+            bad: { t: 'Broken query', sel: ['clinic_id', 'payer_name'] },
+            add: { t: 'Add it to GROUP BY', by: ['clinic_id', 'payer_name'] },
+            agg: { t: 'Aggregate it', more: 'payers' },
+            drop: { t: 'Remove it' },
+          },
+        }),
+      ex: ['E2.7-3'],
+    },
+  ],
+  2.12: [
+    {
+      t: 'What each join keeps',
+      p: 'A line is a matching pair, and every line becomes one result row. The join type only decides what happens to rows <em>without</em> a line. Switch between the five types.',
+      viz: () =>
+        joinViz({ A: [1, 2, 3], B: [2, 3, 4], types: Object.keys(JOINS) }),
+      ex: ['E2.12-3'],
+    },
+    {
+      t: 'Duplicates multiply',
+      p: 'Interviewers love "how many rows will this return?", and the tables they pick have duplicates and NULLs.',
+      ask: {
+        show: () => joinViz({ A: T_A, B: T_B, bare: true }),
+        q: 'INNER JOIN on a.id = b.id. How many rows come back?',
+        o: ['2', '4', '6', '20'],
+        a: 2,
+        why: 'Each 1 on the left pairs with each 1 on the right: 2 × 3 = 6. The 2 and the 3 have no partner, and NULL never matches NULL.',
+      },
+      viz: () => joinViz({ A: T_A, B: T_B }),
+      box: ['.say'],
+      ex: ['E2.12-1'],
+    },
+    {
+      t: 'Build your own',
+      p: 'Edit the two lists and predict the count before you switch the join type. Point at a row, or tap it, to follow its lines.',
+      viz: () =>
+        joinViz({
+          A: [1, 1, 2],
+          B: [1, 2, 2, null],
+          types: Object.keys(JOINS),
+          edit: true,
+        }),
+      box: ['.tip'],
+      end: 'Do the next exercise on paper first, then enter its two lists above to check yourself.',
+      ex: ['E2.12-2'],
+    },
+    {
+      t: 'ON or WHERE',
+      p: 'In a LEFT JOIN, the same condition does different things in <code>ON</code> and in <code>WHERE</code>.',
+      ask: {
+        show: () => joinViz({ A: [1, 2, 3], B: [2, 3, 4], bare: true }),
+        code: 'SELECT a.id, b.id\nFROM a LEFT JOIN b ON a.id = b.id AND b.id > 2;',
+        q: 'How many rows come back?',
+        o: ['1', '2', '3'],
+        a: 2,
+        why: 'All three left rows survive. Only 3 finds a partner; 1 and 2 come back with NULL.',
+      },
+      viz: () =>
+        joinViz({
+          A: [1, 2, 3],
+          B: [2, 3, 4],
+          type: 'LEFT',
+          cond: 'on',
+          conds: true,
+        }),
+      ex: ['E2.12-4'],
+    },
+  ],
+};
+const guessed = {}; // predictions made since the app was opened, so a redraw does not ask again
+function guessBox(ask, key, after) {
+  const box = document.createElement('div');
+  box.className = 'guess';
+  const show = ask.show();
+  typeof show === 'string' ? (box.innerHTML = show) : box.append(show);
+  box.insertAdjacentHTML(
+    'beforeend',
+    `${ask.code ? `<pre>${esc(ask.code)}</pre>` : ''}<p class="q">${esc(ask.q)}</p><div class="gopts">${ask.o.map((o, k) => `<button class="btn" data-g="${k}">${esc(o)}</button>`).join('')}<button class="btn skipq" data-g="-1">Show me</button></div><div aria-live="polite"></div>`,
+  );
+  const settle = (k) => {
+    guessed[key] = k;
+    after.hidden = false;
+    $$('[data-g]', box).forEach((b) => {
+      b.disabled = true;
+      b.classList.toggle('yes', +b.dataset.g === ask.a);
+      b.classList.toggle('no', +b.dataset.g === k && k !== ask.a);
+      if (b.dataset.g === '-1') b.hidden = true;
+    });
+    box.lastElementChild.innerHTML = line(
+      k === ask.a ? 'good' : k < 0 ? 'info' : 'bad',
+      `${k === ask.a ? 'Right. ' : k < 0 ? '' : 'Not quite. '}${esc(ask.why)}`,
+    );
+  };
+  after.hidden = true;
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-g]');
+    if (b) settle(+b.dataset.g);
+  });
+  box._settle = settle;
+  if (key in guessed) settle(guessed[key]);
+  return box;
+}
+function setStep(art, n, move) {
+  const all = $$('.stp', art),
+    sec = art.dataset.sec;
+  n = Math.max(0, Math.min(all.length - 1, n));
+  (state.step ||= {})[sec] = n;
+  save();
+  all.forEach((s, k) => {
+    s.hidden = k !== n;
+  });
+  $$('.gsteps button', art).forEach((b, k) => {
+    b.classList.toggle('past', k < n);
+    k === n
+      ? b.setAttribute('aria-current', 'step')
+      : b.removeAttribute('aria-current');
+  });
+  $$('.planbar, .pager', art).forEach((x) => {
+    x.hidden = n < all.length - 1;
+  });
+  $('.gof', art).textContent = `Step ${n + 1} of ${all.length}`;
+  const [back, next] = $$('.gnav button', art);
+  back.hidden = !n;
+  next.hidden = n === all.length - 1;
+  if (move) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    $('h3', all[n]).focus({ preventScroll: true });
+  }
+}
+// a link to an exercise opens its step
+function openStepOf(card) {
+  const s = card.closest('.stp');
+  if (!s) return;
+  $('.guess', s)?._settle(guessed[s.dataset.key] ?? -1);
+  setStep(card.closest('article'), $$('.stp', s.parentElement).indexOf(s));
+}
+function guide(art, i) {
+  const sec = splitTitle(PAGES[i].title)[0],
+    steps = GUIDED[sec];
+  if (!steps) return;
+  const bar = document.createElement('div');
+  bar.className = 'gbar';
+  art.dataset.sec = sec;
+  bar.innerHTML = `${state.fullPage ? '' : `<ol class="gsteps" aria-label="Steps">${steps.map((s, k) => `<li><button aria-label="Step ${k + 1}: ${esc(s.t)}">${k + 1}. ${esc(s.t)}</button></li>`).join('')}</ol>`}${segHTML(
+    'view',
+    'Lesson view',
+    [
+      ['steps', 'Steps'],
+      ['full', 'Full page'],
+    ],
+    state.fullPage ? 'full' : 'steps',
+  )}`;
+  bar.onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (!b.dataset.set)
+      return setStep(art, $$('.gsteps button', bar).indexOf(b), true);
+    state.fullPage = b.dataset.v === 'full';
+    save();
+    showPage(i, null, true);
+    $('.gbar [aria-checked="true"]').focus({ preventScroll: true });
+  };
+  $(':scope > h2', art).after(bar);
+  if (state.fullPage) return;
+  bar.insertAdjacentHTML('beforeend', '<span class="gof"></span>');
+  const rest = [];
+  for (let n = bar.nextSibling; n; n = n.nextSibling)
+    if (!n.matches?.('.planbar, .pager')) rest.push(n);
+  const old = document.createElement('div');
+  old.append(...rest);
+  let last = bar;
+  steps.forEach((s, k) => {
+    const el = document.createElement('section'),
+      after = document.createElement('div'),
+      key = `${sec}/${k}`;
+    el.className = 'stp';
+    el.dataset.key = key;
+    el.innerHTML = `<h3 tabindex="-1">${esc(s.t)}</h3><p>${s.p}</p>`;
+    after.append(s.viz(), ...(s.box || []).map((q) => $(q, old)));
+    after.insertAdjacentHTML(
+      'beforeend',
+      `<h3 class="exhd">Your turn</h3>${s.end ? `<p>${s.end}</p>` : ''}`,
+    );
+    after.append(...s.ex.map((id) => $(`[data-id="${id}"]`, old)));
+    if (s.ask) el.append(guessBox(s.ask, key, after));
+    el.append(after);
+    last.after(el);
+    last = el;
+  });
+  const cover = $('[data-id="E2.12-1"] .prompt', art);
+  if (cover)
+    cover.innerHTML = cover.innerHTML.replace('Cover the table above. ', ''); // no such table in the steps
+  last.insertAdjacentHTML(
+    'afterend',
+    `<div class="gnav"><button class="btn">${icon('arrow-left')}Back</button><button class="btn pri" style="margin-left:auto">Next step${icon('arrow-right')}</button></div>`,
+  );
+  const [back, next] = $$('.gnav button', art);
+  back.onclick = () => setStep(art, state.step[sec] - 1, true);
+  next.onclick = () => setStep(art, state.step[sec] + 1, true);
+  setStep(art, state.step?.[sec] || 0);
+}
+
 // the bottom of a page: in plan mode, a plan lesson gets a tick box, and previous/next follow the plan
 function pagerHTML(i) {
   const card = (cls, href, small, title) => `<a class="${cls}" href="${href}">${cls === 'prev' ? icon('arrow-left') : ''}<span><small>${esc(small)}</small><b>${esc(title)}</b></span>${cls === 'next' ? icon('arrow-right') : ''}</a>`;
@@ -3120,6 +4342,7 @@ function showPage(i, exId, force) {
       h2.innerHTML = splitTitle(h2.textContent)[0] ? h2.innerHTML.replace(/^\s*(\d+\.\d+|A\.\d+)\s+/, '<span class="num">$1</span> ') : h2.innerHTML;
       if ($(':scope > h1', art)) { art.classList.add('opens'); if (!planMode()) $('.where', art)?.remove(); }
     }
+    guide(art, i);
     $$('.ex > .t', art).forEach(t => {      // "EXERCISES · 2.1" -> a heading with a count
       const n = t.parentElement.querySelectorAll('.exq').length, [a, ...rest] = t.textContent.split(' · ');
       const h = document.createElement('h3'); h.className = 'exhd';
@@ -3134,6 +4357,7 @@ function showPage(i, exId, force) {
   }
   const el = exId && document.getElementById('ex-' + exId);
   if (el) {
+    openStepOf(el);
     const jump = smooth => el.scrollIntoView({ block: 'start', behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
     jump(same);
     el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
